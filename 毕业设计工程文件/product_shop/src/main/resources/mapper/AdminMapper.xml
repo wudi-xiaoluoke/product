@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.product_shop.Mapper.AdminMapper">
+    <insert id="CreateShuji" useGeneratedKeys="true" keyProperty="id">
+        insert into  product_db.admin( name, username, password, phone, sex, role)
+        values
+            (#{name},#{username},#{password},#{phone},#{sex},#{role})
+    </insert>
+    <update id="updateShuji">
+            update product_db.admin
+            <set>
+                <if test="name != null">name = #{name},</if>
+                <if test="username != null">username = #{username},</if>
+                <if test="password != null">password = #{password},</if>
+                <if test="phone != null">phone = #{phone},</if>
+                <if test="sex != null">sex = #{sex},</if>
+            </set>
+            where id = #{id}
+    </update>
+    <update id="updateProduct">
+        update product_db.product
+        <set>
+            <if test="name !=null">name =#{name},</if>
+            <if test="categoryId !=null">category_id=#{categoryId},</if>
+            <if test="description !=null">description=#{description},</if>
+            <if test="price !=null">price=#{price},</if>
+            <if test="image !=null">image=#{image},</if>
+            <if test="number !=null">number=#{number},</if>
+        </set>
+        where id =#{id}
+    </update>
+    <update id="updateAdmin">
+        update product_db.admin
+        <set>
+            <if test="name !=null">name =#{name},</if>
+            <if test="username !=null">username=#{username},</if>
+            <if test="phone !=null">phone=#{phone},</if>
+            <if test="sex !=null">sex=#{sex},</if>
+            <if test="idNumber !=null">id_number=#{idNumber},</if>
+        </set>
+        where id =#{id}
+    </update>
+</mapper>

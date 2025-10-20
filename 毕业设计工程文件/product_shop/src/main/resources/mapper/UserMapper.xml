@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.product_shop.Mapper.UserMapper">
+    <update id="updateUser">
+        update product_db.users
+        <set>
+            <if test="username != null"> username =#{username},</if>
+            <if test="phone != null"> phone =#{phone},</if>
+            <if test="gender != null"> gender =#{gender},</if>
+            <if test="idNumber != null"> id_number =#{idNumber},</if>
+            <if test="image != null"> image =#{image},</if>
+            <if test="balance != null"> balance =#{balance},</if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updateByIdUser">
+        update product_db.users
+        <set>
+            <if test="username != null"> username =#{username},</if>
+            <if test="phone != null"> phone =#{phone},</if>
+            <if test="gender != null"> gender =#{gender},</if>
+            <if test="idNumber != null"> id_number =#{idNumber},</if>
+            <if test="image != null"> image =#{image},</if>
+            <if test="balance != null"> balance =#{balance},</if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updatePassword">
+        update product_db.users
+        <set>
+            <if test="password != null"> password =#{password},</if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updatePasswordByPhone">
+        update product_db.users
+        <set>
+            <if test="newpassword != null"> password =#{newpassword},</if>
+        </set>
+        where phone = #{phone}
+    </update>
+    <select id="findByAccountAndPhone" resultType="com.example.product_shop.pojo.User">
+        SELECT * FROM product_db.users WHERE  phone = #{phone}
+    </select>
+</mapper>

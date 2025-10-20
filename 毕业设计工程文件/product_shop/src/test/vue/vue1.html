@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VUEdemo</title>
+</head>
+<body>
+<div id="app">
+    {{message}}
+</div>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<script>
+    var app = new Vue({
+        el: '#app',//element
+        data: {
+            message: 'Hello Vue!',
+            num:1
+        }
+    })
+</script>
+</body>
+</html>

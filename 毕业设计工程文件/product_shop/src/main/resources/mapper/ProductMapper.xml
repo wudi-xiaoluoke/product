@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.product_shop.Mapper.ProductMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into  product_db.product(name, category_id, price, image, description,  create_time, update_time, create_user, update_user,status,number,business_id,authentication)
+        values
+            (#{name},#{categoryId},#{price},#{image},#{description},#{createTime},#{updateTime},#{createUser},#{updateUser},#{status},#{number},#{businessId},#{authentication})
+    </insert>
+    <delete id="deleteByIds">
+        delete from product_db.product where id in
+        <foreach collection="ids" open="(" close=")" item="id" separator="," >
+            #{id}
+        </foreach>
+    </delete>
+    <select id="pageQuery" resultType="com.example.product_shop.pojo.VO.ProductVO">
+        select p.*,c.categoryname as categoryName from  product_db.product p left outer join product_db.category c on p.category_id = c.id
+        <where>
+            <if test="name != null">
+                and p.name like concat('%',#{name},'%')
+            </if>
+            <if test="categoryId != null">
+                and  p.category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                and p.status = #{status}
+            </if>
+        </where>
+        order by p.create_time desc
+    </select>
+    <select id="getByIdWithCategory" resultType="com.example.product_shop.pojo.Product">
+        select * from product_db.product
+        <where>
+            <if test="name != null">
+                and name like concat('%',#{name},'%')
+            </if>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+    <select id="getProductById" resultType="com.example.product_shop.pojo.VO.ProductVO">
+        SELECT * FROM product_db.product WHERE id = #{productId}
+    </select>
+    <update id="update">
+        update product_db.product
+        <set>
+            <if test="name != null"> name =#{name},</if>
+            <if test="categoryId != null"> category_id =#{categoryId},</if>
+            <if test="price != null"> price =#{price},</if>
+            <if test="image != null"> image =#{image},</if>
+            <if test="description != null"> description =#{description},</if>
+            <if test="status != null"> status =#{status},</if>
+            <if test="updateTime != null"> update_time =#{updateTime},</if>
+            <if test="updateUser != null"> update_user =#{updateUser}</if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updateProduct">
+        update product_db.product
+        <set>
+            <if test="name != null"> name =#{name},</if>
+            <if test="categoryId != null"> category_id =#{categoryId},</if>
+            <if test="price != null"> price =#{price},</if>
+            <if test="image != null"> image =#{image},</if>
+            <if test="description != null"> description =#{description},</if>
+            <if test="status != null"> status =#{status},</if>
+            <if test="number != null"> number =#{number},</if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updateStatus">
+        update product_db.product
+        <set>
+            <if test="status != null"> status =#{status},</if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>
